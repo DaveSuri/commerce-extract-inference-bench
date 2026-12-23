@@ -22,6 +22,12 @@ Reproducible LLM serving, quantization, and latency/throughput benchmarking suit
 
 ## Quickstart
 
+### 0. Launch Interactive Benchmark & Pareto Web UI
+```bash
+python -m src.ui.app --port 7861
+```
+Includes an interactive **Quantization Matrix Runner**, **Quality-vs-Throughput Pareto SVG Chart**, and **Concurrency Scaling Dashboard**.
+
 ### 1. Install Dependencies
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
