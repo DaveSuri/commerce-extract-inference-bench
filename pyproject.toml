@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commerce-extract-inference-bench"
+version = "0.1.0"
+description = "Reproducible LLM serving & quantization benchmark suite (vLLM, SGLang, llama.cpp; BF16, FP8, AWQ, GGUF) with TTFT/ITL/TPS & Quality-vs-Latency Pareto analysis."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "aiohttp>=3.9.5",
+    "numpy>=1.26.0",
+    "pyyaml>=6.0.1",
+    "matplotlib>=3.8.0",
+]
+
+[project.optional-dependencies]
+serve = [
+    "vllm>=0.6.0",
+    "sglang[all]>=0.3.0",
+    "autoawq>=0.2.6",
+    "llmcompressor>=0.1.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.5.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
